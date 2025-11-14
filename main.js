@@ -10,5 +10,6 @@ list.append("turtle");
 list.append("panda");
 
 
-list.insertAt("zebra", 3)
+list.pop()
 console.log(list.toString());
+//console.log(list.tail);

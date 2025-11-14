@@ -117,12 +117,21 @@ export default class LinkedList {
         
         if (index == 0) {
             this.prepend(value);
+            return;
         }
 
         while (node != null) {
+
+            if (node.nextNode == null) {
+                node.nextNode = new Node(value, null);
+                this.tail = node.nextNode;
+                return;
+                
+            }
             
-            if (counter == (index - 1)) {
+            else if (counter == (index - 1)) {
                 node.nextNode = new Node(value, node.nextNode);
+                return;
             }
             counter += 1;
             node = node.nextNode; 
@@ -136,18 +145,27 @@ export default class LinkedList {
 
         if (index == 0) {
             this.head = node.nextNode;
+            return;
         }
 
         while (node != null) {
             
             if (counter == (index - 1)) {
+                
                 node.nextNode = node.nextNode.nextNode; 
+
+                if (node.nextNode == null) {
+                    this.tail = node;
+                    return;
+                }
             }
 
             counter += 1;
             node = node.nextNode;
 
         }
+
+
     }
 }
 
